@@ -1,0 +1,93 @@
+Voici 15 sujets d'exercices en Haskell calibrés au niveau Rush Epitech (format Pushswap / Bistro / RPN / Wolfram / MyPandoc : parsing d'arguments, types algébriques, récursivité, gestion stricte d'erreurs avec Maybe/Either et code de retour 84).
+Chaque sujet demande un binaire compilé (ghc), gère la sortie d'erreur stderr avec exitWith (ExitFailure 84) en cas d'entrée invalide, et met en pratique tout ce que vous venez de voir (data, listes, modules, récursivité, IO).
+
+Bloc 1 : Algorithmes de base & Parsing (Niveau Rush 1)
+
+
+1. my_pushswap (Tri à deux piles)
+
+• Objectif : Reproduire le célèbre projet Pushswap en Haskell. Le programme reçoit une liste d'entiers en arguments et doit afficher la suite d'opérations (sa, sb, pa, pb, ra, rb, rra, rrb) pour trier la pile l_a dans l'ordre croissant.
+• Notions : Structures data State = State [Int] [Int], récursivité, System.Environment (getArgs), gestion d'erreurs si un argument n'est pas un entier.
+
+2. my_rpn (Calculatrice Polonaise Inverse)
+
+• Objectif : Évaluer une expression mathématique en notation polonaise inverse passée en argument (ex: ./my_rpn "3 4 + 2 *" -> 14). Gérer +, -, *, /, %.
+• Notions : Manipulation d'une pile sous forme de liste [Int], words, gestion de la division par zéro et des piles mal formées (Either String Int).
+
+3. my_sudoku_solver (Résolveur de Sudoku)
+
+• Objectif : Lire une grille 9x9 depuis un fichier passé en argument (avec des . ou 0 pour les cases vides) et afficher la grille résolue.
+• Notions : Listes de listes [[Int]], découpage par index (splitAt), backtracking récursif, readFile.
+
+4. my_game_of_life (Jeu de la vie en terminal)
+
+• Objectif : Prendre un fichier contenant une grille initiale (X et .) et un nombre de générations n, puis afficher l'état de la grille après n itérations.
+• Notions : Coordonnées (Int, Int), listes en compréhension, récursivité sur le nombre de générations.
+
+5. my_base_converter (Convertisseur de bases arbitraires)
+
+• Objectif : Convertir un nombre d'une base source vers une base cible à partir d'alphabets personnalisés (ex: ./my_base "1010" "01" "0123456789ABCDEF" -> "A").
+• Notions : Récursivité mathématique (div, mod), recherche d'index dans un String, validation des alphabets (pas de doublons).
+
+Bloc 2 : Automates, Arbres & Interpréteurs (Niveau Rush 2)
+
+
+6. my_wolfram (Automate cellulaire 1D)
+
+• Objectif : Implémenter l'automate cellulaire de Wolfram (Règles 30, 90, 110) avec options en ligne de commande (--rule, --start, --lines, --window, --move).
+• Notions : Parsing d'arguments complexes dans une structure data Config, listes infinies ou fenêtre glissante, motif de voisinage (left, center, right).
+
+7. my_brainfuck (Interpréteur Brainfuck)
+
+• Objectif : Lire un fichier source .bf et exécuter les 8 instructions (>, <, +, -, ., ,, [, ]) avec un ruban mémoire de 30 000 cases.
+• Notions : Structure de Zipper data Tape = Tape [Int] Int [Int] (très idiomatique en Haskell pour éviter les index lents !), gestion des boucles imbriquées [...].
+
+8. my_huffman (Compression de Huffman)
+
+• Objectif : Compresser (-c) et décompresser (-d) un fichier texte en construisant un arbre binaire de fréquences.
+• Notions : Arbre binaire récursif data HuffTree = Leaf Char Int | Node Int HuffTree HuffTree, tri de listes, manipulation de chaînes binaires '0'/'1'.
+
+9. my_maze_generator (Générateur et solveur de labyrinthe)
+
+• Objectif : Générer un labyrinthe parfait de taille X par Y et trouver le plus court chemin entre l'entrée et la sortie.
+• Notions : Algorithme DFS/BFS récursif, System.Random, structures de données pour les cellules et murs.
+
+10. my_json_parser (Parseur et formateur JSON)
+
+• Objectif : Lire un fichier JSON brut, valider sa syntaxe et l'afficher proprement indenté (pretty-print), ou quitter avec 84 s'il y a une erreur de syntaxe.
+• Notions : Type récursif data JsonValue = JNull | JBool Bool | JNumber Double | JString String | JArray [JsonValue] | JObject [(String, JsonValue)], parseur récursif.
+
+Bloc 3 : Projets complets & Architecture multi-fichiers (Niveau Rush 3 / Pool Final)
+
+
+11. my_pandoc (Convertisseur de documents)
+
+• Objectif : Convertir un document entre plusieurs formats (Markdown, XML, JSON) via un arbre syntaxique abstrait (AST) commun.
+• Notions : Architecture multi-modules (Parser.hs, Printer.hs, AST.hs), types data complexes (titres, listes, paragraphes, gras/italique).
+
+12. my_compressor (K-Means Image Compressor)
+
+• Objectif : Réduire le nombre de couleurs d'une liste de pixels (x, y) (r, g, b) en n couleurs dominantes grâce à l'algorithme des K-moyennes.
+• Notions : Structures data Point et data Color, calcul de distance euclidienne, convergence récursive jusqu'à un seuil e.
+
+13. my_lisp (Mini-interpréteur Lisp / Scheme)
+
+• Objectif : Évaluer des expressions symboliques ((+ 1 (* 2 3)), define, lambda, if, car, cdr, cons) en mode fichier ou interactif (REPL).
+• Notions : Environnement de variables [(String, LispVal)], évaluation récursive, gestion d'état dans une boucle IO.
+
+14. my_grep (Recherche par expressions régulières simples)
+
+• Objectif : Reproduire grep en supportant . (n'importe quel caractère), * (0 ou plusieurs), ^ (début), $ (fin) et [a-z] (classes de caractères) sur un fichier.
+• Notions : Compilation de la regex en une liste de jetons data Token, pattern matching récursif sur les chaînes.
+
+15. my_git (Mini gestionnaire de versions)
+
+• Objectif : Implémenter les commandes init, add, commit et log dans un dossier caché .mygit en sauvegardant l'état des fichiers.
+• Notions : Manipulation du système de fichiers (System.Directory), sérialisation de structures data Commit, horodatage.
+
+Règles communes façon Epitech (à respecter sur chaque sujet)
+
+1. Compilation : Un Makefile générant un exécutable à la racine (sans warnings avec -Wall -Wextra).
+2. Gestion d'erreurs : Aucune exception non gérée (head, !! ou read brut interdit sur les entrées utilisateur) ; en cas d'erreur, écrire sur stderr (hPutStrLn stderr "...") et quitter avec exitWith (ExitFailure 84).
+3. Découpage : Séparer le code pur (logique métier) dans des modules dédiés et garder le IO uniquement dans Main.hs.
+Si vous voulez démarrer l'un de ces Rush maintenant, indiquez-moi le numéro du sujet choisi (et si vous voulez l'énoncé détaillé complet avec exemples d'entrées/sorties ou un squelette de projet pour démarrer).
